@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Formatech – Développement Web</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1c2333;--mut:#5d667a;--pri:#1a56db;--pri2:#e8efff;--ok:#16a34a;--bad:#dc2626;--bd:#e2e6ef}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1420;--card:#182032;--tx:#eef1f8;--mut:#9aa5bd;--pri:#6b9bff;--pri2:#1f2c4a;--ok:#4ade80;--bad:#f87171;--bd:#2a3550}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--tx);line-height:1.6}
+header{background:var(--pri);color:#fff;padding:18px 20px}
+header h1{margin:0;font-size:1.25rem}header p{margin:2px 0 0;opacity:.9;font-size:.9rem}
+.bar{height:6px;background:rgba(255,255,255,.3);border-radius:3px;margin-top:10px;overflow:hidden}
+.pbar{display:flex;align-items:center;gap:10px;margin-top:10px}.pbar b{min-width:48px;font-size:1.05rem}.pbar .bar{flex:1;margin-top:0}
+.bar{position:relative}.bar::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to right,transparent 0,transparent calc(9.0909% - 2px),rgba(0,0,0,.35) calc(9.0909% - 2px),rgba(0,0,0,.35) 9.0909%)}
+.bar i{display:block;height:100%;width:0;background:#fff;transition:width .3s}
+.wrap{max-width:760px;margin:20px auto;padding:0 14px}
+.card,main{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:22px}
+h2{margin-top:0;color:var(--pri)}
+label{display:block;font-size:.9rem;margin:12px 0 4px;color:var(--mut)}
+input{width:100%;padding:12px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font-size:1rem}
+.tabs{display:flex;gap:8px;margin-bottom:8px}
+.tabs button{flex:1;padding:10px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer}
+.tabs button.on{background:var(--pri2);border-color:var(--pri);font-weight:600}
+.btn{display:inline-block;margin-top:16px;padding:12px 18px;border-radius:8px;border:0;background:var(--pri);color:#fff;font-size:1rem;cursor:pointer;text-decoration:none}
+.wa{background:#16a34a}
+.msg{color:var(--bad);margin-top:10px;min-height:1.2em}
+.mut{color:var(--mut);font-size:.9rem}
+nav button{display:block;width:100%;text-align:left;background:var(--pri2);color:var(--tx);border:1px solid var(--pri);border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:.95rem;font-weight:600}
+.tag{font-size:.8rem;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+main ul{padding-left:20px}main li{margin-bottom:6px}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.92rem}
+th,td{border:1px solid var(--bd);padding:8px;text-align:left;vertical-align:top}th{background:var(--pri2)}
+.voice{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
+.voice button{padding:8px 14px;border-radius:20px;border:1px solid var(--pri);background:var(--pri2);color:var(--pri);cursor:pointer;font-size:.9rem}
+.voice select{padding:7px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx)}
+.q{margin:18px 0;padding:14px;border:1px solid var(--bd);border-radius:10px}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer;font-size:.95rem}
+.opt.good{border-color:var(--ok);background:var(--pri2);font-weight:600}.opt.bad{border-color:var(--bad)}
+.fb{margin-top:6px;font-size:.92rem}
+.act-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.act-row button{padding:10px 16px;border-radius:8px;border:1px solid var(--pri);background:var(--card);color:var(--pri);cursor:pointer;font-size:.95rem}
+.act-row .go{background:var(--pri);color:#fff}
+.link{background:none;border:0;color:var(--mut);text-decoration:underline;cursor:pointer;margin-top:16px;font-size:.85rem}
+
+h3{color:var(--pri);margin:24px 0 4px;font-size:1.05rem}
+.ans{width:100%;margin:6px 0;padding:10px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit}
+textarea.ans{resize:vertical}
+.btn2{padding:9px 16px;border-radius:8px;border:0;background:var(--pri);color:#fff;cursor:pointer;margin-top:6px;font-size:.95rem}
+.act-row .go:disabled{opacity:.4;cursor:not-allowed}
+pre{margin:0;padding:3px 12px;background:var(--pri2);font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;border-left:4px solid var(--pri)}</style>
+</head>
+<body>
+<header>
+  <h1>Formatech · Développement Web</h1>
+  <p>10 modules · Certificat de réussite DUVAMAT</p>
+  <div class="pbar"><b id="pct">0 %</b><div class="bar"><i id="prog"></i></div></div>
+  <div id="plabel" style="font-size:.85rem;margin-top:6px"></div>
+</header>
+<div class="wrap"><div id="cours"><nav id="menu"></nav><main id="lesson"></main></div></div>
+<script>
+const COURS=[{"m":"Formatech","t":"Bienvenue","k":"texte","c":"Bienvenue dans la formation Développement Web de A à Z, proposée par Formatech. Vous apprendrez à créer et à publier un vrai site internet : HTML pour la structure, CSS pour l'apparence, JavaScript pour l'interactivité, puis les outils et la mise en ligne.\n\nLes extraits de code sont présentés sur fond coloré : tapez-les vous-même, c'est ainsi qu'on apprend. Chaque module se termine par un quiz. Toutes les questions sont obligatoires et une réponse validée ne peut plus être modifiée. À la fin, un examen final de 15 questions vous attend."},{"m":"Formatech","t":"Plan de la formation","k":"texte","c":"- Module 1 : Comprendre le web\n- Module 2 : HTML, la structure d'une page\n- Module 3 : HTML, liens, images, listes et formulaires\n- Module 4 : CSS, la mise en forme\n- Module 5 : Site adapté au téléphone (responsive)\n- Module 6 : JavaScript, les bases\n- Module 7 : JavaScript et interactivité\n- Module 8 : Outils du développeur, Git et GitHub\n- Module 9 : Données, back-end et API\n- Module 10 : Projet final, sécurité et référencement\n- Examen final et certificat"},{"m":"Module 1 — Comprendre le web","t":"Objectifs du module","k":"texte","c":"À la fin de ce module, vous serez capable de :\n- Expliquer comment fonctionne un site\n- Distinguer front-end et back-end\n- Préparer son outil de travail"},{"m":"Module 1 — Comprendre le web","t":"1.1 — Comment fonctionne un site","k":"texte","c":"Quand vous tapez une adresse (URL, Uniform Resource Locator) dans le navigateur, celui-ci envoie une demande à un serveur, un ordinateur connecté en permanence. Le serveur répond avec les fichiers du site (HTML, CSS, JavaScript) et le navigateur les affiche."},{"m":"Module 1 — Comprendre le web","t":"1.2 — Front-end et back-end","k":"texte","c":"Le front-end est la partie visible du site : textes, couleurs, boutons. Le back-end est la partie cachée : serveur, base de données, logique.\n\nUn développeur front-end crée l'interface, un développeur back-end gère les données, un développeur full-stack fait les deux."},{"m":"Module 1 — Comprendre le web","t":"Exercices pratiques","k":"texte","c":"Exercice 1 : Ouvrez un site et listez 5 éléments du front-end.\n\nExercice 2 : Installez un éditeur de code (VS Code, Notepad++ ou un éditeur sur téléphone)."},{"m":"Module 1 — Comprendre le web","t":"Quiz de fin de module","k":"quiz","q":[{"q":"Un serveur est…","o":["Un ordinateur qui envoie les fichiers du site","Un écran","Un logiciel de dessin"],"a":0},{"q":"Le front-end est…","o":["Le câble internet","La partie visible du site","La base de données"],"a":1},{"q":"URL signifie…","o":["Universal Reading Language","User Remote Link","Uniform Resource Locator"],"a":2},{"q":"Expliquez la différence entre front-end et back-end.","r":"Le front-end est la partie visible (textes, boutons) ; le back-end est la partie cachée (serveur, base de données)."}]},{"m":"Module 2 — HTML, la structure d'une page","t":"Objectifs du module","k":"texte","c":"À la fin de ce module, vous serez capable de :\n- Écrire le squelette d'une page\n- Utiliser titres et paragraphes\n- Ouvrir la page dans le navigateur"},{"m":"Module 2 — HTML, la structure d'une page","t":"2.1 — Le squelette d'une page","k":"texte","c":"HTML (HyperText Markup Language) décrit le contenu d'une page avec des balises. Un fichier se termine par .html et contient ce squelette :\n> <!DOCTYPE html>\n> <html lang=\"fr\">\n> <head><title>Ma page<\/title><\/head>\n> <body> contenu visible <\/body>\n> <\/html>\nLe head contient les informations, le body contient ce que l'on voit."},{"m":"Module 2 — HTML, la structure d'une page","t":"2.2 — Titres et paragraphes","k":"texte","c":"Les titres vont de <h1> (le principal) à <h6>. Un paragraphe s'écrit avec <p> :\n> <h1>Ma boutique<\/h1>\n> <p>Bienvenue chez nous.<\/p>\nUne page a un seul h1."},{"m":"Module 2 — HTML, la structure d'une page","t":"Exercices pratiques","k":"texte","c":"Exercice 1 : Créez un fichier index.html avec un titre et deux paragraphes.\n\nExercice 2 : Ouvrez-le dans le navigateur."},{"m":"Module 2 — HTML, la structure d'une page","t":"Quiz de fin de module","k":"quiz","q":[{"q":"Le contenu visible se place dans…","o":["<body>","<head>","<title>"],"a":0},{"q":"La balise du titre principal est…","o":["<head>","<h1>","<p>"],"a":1},{"q":"HTML décrit…","o":["Les calculs","Uniquement les images","La structure et le contenu d'une page"],"a":2},{"q":"Quelle est la différence entre head et body ?","r":"Le head contient les informations de la page (titre) ; le body contient ce qui s'affiche."}]},{"m":"Module 3 — HTML, liens, images, listes et formulaires","t":"Objectifs du module","k":"texte","c":"À la fin de ce module, vous serez capable de :\n- Ajouter liens et images\n- Créer listes et tableaux\n- Construire un formulaire"},{"m":"Module 3 — HTML, liens, images, listes et formulaires","t":"3.1 — Liens et images","k":"texte","c":"Un lien :\n> <a href=\"https://luvamat.github.io\">Ma boutique<\/a>\nUne image :\n> <img src=\"photo.jpg\" alt=\"Sac en paille\">\nL'attribut alt décrit l'image : il aide les personnes malvoyantes et le référencement."},{"m":"Module 3 — HTML, liens, images, listes et formulaires","t":"3.2 — Listes, tableaux et formulaires","k":"texte","c":"Liste à puces : <ul> avec des <li> ; liste numérotée : <ol>. Un tableau utilise <table>, <tr> (ligne) et <td> (cellule). Un formulaire utilise <form>, <input> et <button> :\n> <input type=\"text\" placeholder=\"Votre nom\">\n> <button>Envoyer<\/button>"},{"m":"Module 3 — HTML, liens, images, listes et formulaires","t":"Exercices pratiques","k":"texte","c":"Exercice 1 : Ajoutez à votre page une image, un lien et une liste de 3 produits.\n\nExercice 2 : Créez un formulaire avec nom, téléphone et bouton."},{"m":"Module 3 — HTML, liens, images, listes et formulaires","t":"Quiz de fin de module","k":"quiz","q":[{"q":"Quelle balise crée un lien ?","o":["<a>","<img>","<li>"],"a":0},{"q":"L'attribut alt sert à…","o":["La supprimer","Décrire l'image","Changer sa taille"],"a":1},{"q":"La balise <tr> représente…","o":["Une image","Un titre","Une ligne de tableau"],"a":2},{"q":"Pourquoi mettre un texte alt sur une image ?","r":"Pour décrire l'image aux personnes malvoyantes, l'afficher si elle ne charge pas et aider le référencement."}]},{"m":"Module 4 — CSS, la mise en forme","t":"Objectifs du module","k":"texte","c":"À la fin de ce module, vous serez capable de :\n- Relier un fichier CSS\n- Écrire des règles avec sélecteurs\n- Gérer couleurs, polices et espaces"},{"m":"Module 4 — CSS, la mise en forme","t":"4.1 — Relier et écrire du CSS","k":"texte","c":"CSS (Cascading Style Sheets) gère l'apparence. On le relie dans le head :\n> <link rel=\"stylesheet\" href=\"style.css\">\nUne règle CSS contient un sélecteur et des propriétés :\n> h1 { color: #1a56db; font-size: 32px; }\nIci, h1 est le sélecteur."},{"m":"Module 4 — CSS, la mise en forme","t":"4.2 — Couleurs, polices et espaces","k":"texte","c":"Propriétés utiles : color (texte), background (fond), font-family (police), margin (espace extérieur), padding (espace intérieur), border (bordure). Une classe stylise plusieurs éléments :\n> .bouton { background: #16a34a; padding: 10px; }\n> <button class=\"bouton\">Acheter<\/button>"},{"m":"Module 4 — CSS, la mise en forme","t":"Exercices pratiques","k":"texte","c":"Exercice 1 : Créez style.css et changez la couleur du titre et du fond de la page.\n\nExercice 2 : Créez une classe .bouton et appliquez-la à un bouton."},{"m":"Module 4 — CSS, la mise en forme","t":"Quiz de fin de module","k":"quiz","q":[{"q":"CSS sert à…","o":["Mettre en forme la page","Stocker des données","Envoyer des e-mails"],"a":0},{"q":"Quelle propriété change la couleur du texte ?","o":["padding","color","margin"],"a":1},{"q":"Une classe s'écrit en CSS avec…","o":["Un chiffre","Une virgule","Un point devant le nom (.bouton)"],"a":2},{"q":"Quelle différence entre margin et padding ?","r":"Margin est l'espace à l'extérieur de l'élément ; padding est l'espace à l'intérieur, entre le contenu et la bordure."}]},{"m":"Module 5 — Site adapté au téléphone (responsive)","t":"Objectifs du module","k":"texte","c":"À la fin de ce module, vous serez capable de :\n- Comprendre le responsive\n- Utiliser Flexbox\n- Écrire une media query"},{"m":"Module 5 — Site adapté au téléphone (responsive)","t":"5.1 — Pourquoi le responsive ?","k":"texte","c":"Beaucoup de visiteurs arrivent par téléphone. Un site responsive s'adapte à toutes les tailles d'écran. Ajoutez toujours cette ligne dans le head :\n> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\nPréférez les unités relatives (%, rem) aux pixels fixes."},{"m":"Module 5 — Site adapté au téléphone (responsive)","t":"5.2 — Flexbox et media queries","k":"texte","c":"Flexbox aligne facilement des éléments :\n> .menu { display: flex; gap: 10px; }\nUne media query change le style selon la largeur de l'écran :\n> @media (max-width: 600px) { .menu { flex-direction: column; } }"},{"m":"Module 5 — Site adapté au téléphone (responsive)","t":"Exercices pratiques","k":"texte","c":"Exercice 1 : Placez trois cartes produits côte à côte avec display: flex.\n\nExercice 2 : Testez la page sur téléphone et ajustez-la avec une media query."},{"m":"Module 5 — Site adapté au téléphone (responsive)","t":"Quiz de fin de module","k":"quiz","q":[{"q":"Un site responsive…","o":["S'adapte à tous les écrans","Ne fonctionne que sur ordinateur","N'utilise pas de CSS"],"a":0},{"q":"Quelle propriété active Flexbox ?","o":["margin: flex","display: flex","color: flex"],"a":1},{"q":"La balise viewport sert à…","o":["Changer la police","Ajouter une image","Adapter la page aux téléphones"],"a":2},{"q":"À quoi sert une media query ?","r":"À changer le style de la page selon la taille de l'écran, par exemple pour passer en colonne sur téléphone."}]},{"m":"Module 6 — JavaScript, les bases","t":"Objectifs du module","k":"texte","c":"À la fin de ce module, vous serez capable de :\n- Utiliser variables et conditions\n- Écrire des fonctions\n- Répéter avec une boucle"},{"m":"Module 6 — JavaScript, les bases","t":"6.1 — Variables et conditions","k":"texte","c":"JavaScript (JS) rend les pages interactives. Il s'écrit dans une balise <\u0073cript> ou dans un fichier .js :\n> let prix = 500;\n> if (prix > 400) { console.log(\"Cher\"); } else { console.log(\"Abordable\"); }\nlet crée une variable. if...else permet de décider."},{"m":"Module 6 — JavaScript, les bases","t":"6.2 — Fonctions et boucles","k":"texte","c":"Une fonction regroupe des instructions réutilisables :\n> function total(qte, prix) { return qte * prix; }\n> console.log(total(3, 250));\nUne boucle répète une action :\n> for (let i = 1; i <= 3; i++) { console.log(i); }"},{"m":"Module 6 — JavaScript, les bases","t":"Exercices pratiques","k":"texte","c":"Exercice 1 : Écrivez une fonction qui calcule un prix avec 10 % de réduction.\n\nExercice 2 : Affichez dans la console les nombres de 1 à 10 avec une boucle."},{"m":"Module 6 — JavaScript, les bases","t":"Quiz de fin de module","k":"quiz","q":[{"q":"JavaScript sert à…","o":["Rendre la page interactive","Décrire la structure","Choisir seulement les couleurs"],"a":0},{"q":"Que fait let prix = 500 ?","o":["Imprime un document","Crée une variable","Supprime une page"],"a":1},{"q":"total(3, 250) renvoie…","o":["253","500","750"],"a":2},{"q":"À quoi sert une fonction ?","r":"À regrouper des instructions pour les réutiliser sans les réécrire."}]},{"m":"Module 7 — JavaScript et interactivité","t":"Objectifs du module","k":"texte","c":"À la fin de ce module, vous serez capable de :\n- Sélectionner des éléments de la page\n- Réagir aux clics\n- Modifier le contenu"},{"m":"Module 7 — JavaScript et interactivité","t":"7.1 — Sélectionner et modifier","k":"texte","c":"Le DOM (Document Object Model) est la représentation de la page que JavaScript peut modifier :\n> const titre = document.querySelector(\"h1\");\n> titre.textContent = \"Promo du jour\";\nquerySelector choisit un élément avec la même syntaxe que CSS."},{"m":"Module 7 — JavaScript et interactivité","t":"7.2 — Réagir aux clics","k":"texte","c":"Un événement permet d'agir quand l'utilisateur clique :\n> const b = document.querySelector(\"button\");\n> b.addEventListener(\"click\", () => { alert(\"Merci !\"); });\nVous pouvez aussi calculer un total ou afficher et masquer une section."},{"m":"Module 7 — JavaScript et interactivité","t":"Exercices pratiques","k":"texte","c":"Exercice 1 : Créez un bouton qui change le texte d'un titre au clic.\n\nExercice 2 : Créez un compteur de panier qui augmente à chaque clic."},{"m":"Module 7 — JavaScript et interactivité","t":"Quiz de fin de module","k":"quiz","q":[{"q":"DOM signifie…","o":["Document Object Model","Data Online Manager","Digital Order Mode"],"a":0},{"q":"querySelector sert à…","o":["Créer une image","Choisir un élément de la page","Envoyer un e-mail"],"a":1},{"q":"addEventListener sert à…","o":["Changer la police","Créer un dossier","Réagir à un événement comme un clic"],"a":2},{"q":"Donnez un exemple d'événement et ce qu'on peut faire avec.","r":"Le clic sur un bouton : on peut afficher un message, changer un texte ou ajouter un article au panier."}]},{"m":"Module 8 — Outils du développeur, Git et GitHub","t":"Objectifs du module","k":"texte","c":"À la fin de ce module, vous serez capable de :\n- Utiliser les outils du navigateur\n- Comprendre Git et GitHub\n- Publier un site gratuitement"},{"m":"Module 8 — Outils du développeur, Git et GitHub","t":"8.1 — Les outils du développeur","k":"texte","c":"Appuyez sur F12 dans le navigateur pour ouvrir les outils :\n- Éléments : voir et tester le HTML et le CSS\n- Console : voir les erreurs JavaScript\n- Réseau : voir les fichiers chargés\n\nC'est le meilleur moyen de trouver un bogue."},{"m":"Module 8 — Outils du développeur, Git et GitHub","t":"8.2 — GitHub et la publication","k":"texte","c":"Git garde l'historique de vos fichiers ; GitHub les stocke en ligne. Pour publier un site gratuitement : créez un dépôt, envoyez vos fichiers (index.html à la racine), puis activez GitHub Pages dans les paramètres.\n\nVotre site est alors disponible à une adresse du type nom.github.io."},{"m":"Module 8 — Outils du développeur, Git et GitHub","t":"Exercices pratiques","k":"texte","c":"Exercice 1 : Ouvrez F12 sur un site et trouvez la couleur d'un titre.\n\nExercice 2 : Créez un compte GitHub et un dépôt pour votre projet."},{"m":"Module 8 — Outils du développeur, Git et GitHub","t":"Quiz de fin de module","k":"quiz","q":[{"q":"Quelle touche ouvre les outils du navigateur ?","o":["F12","F5","Échap"],"a":0},{"q":"GitHub Pages permet de…","o":["Créer des images","Publier un site gratuitement","Réparer un ordinateur"],"a":1},{"q":"La Console affiche…","o":["Les photos","Les factures","Les erreurs et messages JavaScript"],"a":2},{"q":"À quoi sert Git ?","r":"À garder l'historique des modifications des fichiers et à revenir en arrière en cas d'erreur."}]},{"m":"Module 9 — Données, back-end et API","t":"Objectifs du module","k":"texte","c":"À la fin de ce module, vous serez capable de :\n- Comprendre le rôle du back-end\n- Connaître les bases de données\n- Utiliser une API"},{"m":"Module 9 — Données, back-end et API","t":"9.1 — Back-end et bases de données","k":"texte","c":"Le back-end traite les demandes : enregistrer une commande, vérifier un paiement, lire des produits. Les données sont stockées dans une base de données (par exemple MySQL).\n\nLangages back-end courants : PHP, Python et JavaScript (Node.js)."},{"m":"Module 9 — Données, back-end et API","t":"9.2 — Les API","k":"texte","c":"Une API (Application Programming Interface) permet à deux programmes d'échanger des données. Le site demande, le serveur répond, souvent au format JSON :\n> fetch(\"https://exemple.com/produits\")\n> .then(r => r.json())\n> .then(donnees => console.log(donnees));\nOn peut aussi utiliser des services existants au lieu de créer son propre back-end."},{"m":"Module 9 — Données, back-end et API","t":"Exercices pratiques","k":"texte","c":"Exercice 1 : Listez les données d'une boutique (produits, clients, commandes).\n\nExercice 2 : Cherchez un service gratuit qui offre une API et lisez sa documentation."},{"m":"Module 9 — Données, back-end et API","t":"Quiz de fin de module","k":"quiz","q":[{"q":"Une base de données sert à…","o":["Stocker des informations","Dessiner une page","Changer les couleurs"],"a":0},{"q":"API signifie…","o":["Ajax Program Internet","Application Programming Interface","Automatic Page Index"],"a":1},{"q":"Le format de données le plus courant d'une API est…","o":["MP3","DOCX","JSON"],"a":2},{"q":"Quelle est la différence entre une API et une base de données ?","r":"Une base de données stocke les informations ; une API permet à un programme de les demander et de les recevoir."}]},{"m":"Module 10 — Projet final, sécurité et référencement","t":"Objectifs du module","k":"texte","c":"À la fin de ce module, vous serez capable de :\n- Réaliser un site complet\n- Appliquer les règles de sécurité de base\n- Optimiser le référencement et la vitesse"},{"m":"Module 10 — Projet final, sécurité et référencement","t":"10.1 — Réaliser un site complet","k":"texte","c":"Projet : une page de boutique ou de portfolio. Étapes :\n- 1. Dessiner un plan sur papier\n- 2. Écrire le HTML\n- 3. Ajouter le CSS\n- 4. Ajouter l'interactivité en JavaScript\n- 5. Tester sur téléphone\n- 6. Publier avec GitHub Pages\n\nGardez un design simple et lisible."},{"m":"Module 10 — Projet final, sécurité et référencement","t":"10.2 — Sécurité et référencement","k":"texte","c":"Utilisez HTTPS (HyperText Transfer Protocol Secure) pour protéger les échanges. N'écrivez jamais de mot de passe dans le code et vérifiez les données des formulaires.\n\nPour le SEO (Search Engine Optimization, référencement naturel) : un titre clair par page, un seul h1 et un texte alt pour chaque image. Compressez les images pour accélérer le chargement."},{"m":"Module 10 — Projet final, sécurité et référencement","t":"Exercices pratiques","k":"texte","c":"Exercice 1 : Réalisez votre projet final avec HTML, CSS et un peu de JavaScript.\n\nExercice 2 : Publiez-le avec GitHub Pages et testez-le sur téléphone."},{"m":"Module 10 — Projet final, sécurité et référencement","t":"Quiz de fin de module","k":"quiz","q":[{"q":"Un mot de passe doit…","o":["Ne jamais être écrit dans le code d'un site","Être écrit dans la page HTML","Être publié sur GitHub"],"a":0},{"q":"Quelle règle aide le SEO ?","o":["Supprimer les titres","Un titre clair et un seul h1 par page","Cacher le texte"],"a":1},{"q":"HTTPS sert à…","o":["Changer la couleur","Accélérer le clavier","Protéger les échanges entre le visiteur et le site"],"a":2},{"q":"Citez deux bonnes pratiques avant de publier un site.","r":"Tester sur téléphone, mettre un texte alt aux images, compresser les images, ne mettre aucun mot de passe dans le code."}]},{"m":"Examen final","t":"Examen final (15 questions)","k":"exam","q":[{"g":"Partie 1 — Vrai ou faux (3 questions)","q":"Le HTML sert à choisir les couleurs et les polices.","o":["Vrai","Faux"],"a":1},{"q":"Une page responsive s'adapte à la taille de l'écran.","o":["Vrai","Faux"],"a":0},{"q":"On peut écrire un mot de passe directement dans le code visible d'un site.","o":["Vrai","Faux"],"a":1},{"q":"La structure d'une page est décrite par…","o":["HTML","CSS","Git"],"a":0,"g":"Partie 2 — Choisir la bonne réponse (8 questions)"},{"q":"Quelle balise crée un lien ?","o":["<ul>","<a>","<p>"],"a":1},{"q":"Pour changer la couleur du texte, on utilise la propriété…","o":["margin","display","color"],"a":2},{"q":"display: flex sert à…","o":["Aligner facilement des éléments","Supprimer un élément","Envoyer un message"],"a":0},{"q":"Que fait let age = 20 ?","o":["Change la police","Crée une variable","Ferme la page"],"a":1},{"q":"Le DOM est…","o":["Un langage de style","Un type d'image","La représentation de la page que JavaScript peut modifier"],"a":2},{"q":"GitHub Pages permet de…","o":["Publier un site gratuitement","Calculer des totaux","Créer un logo"],"a":0},{"q":"Une API permet…","o":["De réparer un écran","À deux programmes d'échanger des données","De dessiner des icônes"],"a":1},{"g":"Partie 3 — Compléter (2 questions)","q":"La balise h1 sert à écrire le ______ principal de la page.","f":1,"r":"titre","alt":[]},{"q":"Le ______ est la partie cachée d'un site : serveur et base de données.","f":1,"r":"back-end","alt":["backend","back end"]},{"g":"Partie 4 — Réponse écrite (2 questions)","q":"Expliquez en 3 ou 4 phrases le rôle du HTML, du CSS et du JavaScript.","r":"Le HTML crée la structure et le contenu de la page, le CSS gère l'apparence (couleurs, mise en page) et le JavaScript rend la page interactive.","m":25},{"q":"Décrivez les étapes pour publier un site sur GitHub Pages.","r":"Créer un dépôt, envoyer ses fichiers avec index.html à la racine, activer GitHub Pages dans les paramètres, puis ouvrir l'adresse nom.github.io.","m":25}]},{"m":"Formatech","t":"Félicitations !","k":"texte","c":"Félicitations ! Vous avez terminé la formation Développement Web de A à Z. Continuez à pratiquer : créez un petit site par semaine et publiez-le. Votre certificat de réussite DUVAMAT vous sera remis après la correction de votre examen final."}];
+let M=[],cur=0,max=0,auto=false,rate=1,tok=0,EX=0,KEY="fmt_web";
+const $=id=>document.getElementById(id);
+const esc=x=>String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+
+let ANS={};
+const isQ=s=>s.k=="quiz"||s.k=="exam";
+const nm=x=>String(x).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/^(le|la|les|l'|un|une)\s*/,"").trim();
+const okf=(q,v)=>[q.r,...(q.alt||[])].some(x=>nm(x)==nm(v));
+const get=i=>(ANS[cur]||{})[i];
+function put(i,v){(ANS[cur]=ANS[cur]||{})[i]=v;try{localStorage.setItem(KEY+"_a",JSON.stringify(ANS))}catch(e){}}
+function done(){const s=M[cur];return !isQ(s)||s.q.every((_,i)=>get(i)!==undefined)}
+function debut(c){
+  M=c;cur=0;max=0;EX=M.findIndex(s=>s.k=="exam");
+  try{ANS=JSON.parse(localStorage.getItem(KEY+"_a")||"{}")}catch(e){ANS={}}
+  try{max=Math.min(+localStorage.getItem(KEY)||0,M.length-1);cur=max}catch(e){}
+  render();
+}
+function fmt(t){
+  let h="",md="";const close=()=>{h+=md=="ul"?"</ul>":md=="tb"?"</table>":"";md=""};
+  t.split("\n").forEach(l=>{l=l.trim();
+    if(!l){close();return}
+    if(l[0]=="|"){
+      if(/^\|[\s\-|:]+\|?$/.test(l))return;
+      const c=l.replace(/^\||\|$/g,"").split("|").map(x=>esc(x.trim()));
+      if(md!="tb"){close();md="tb";h+="<table><tr>"+c.map(x=>"<th>"+x+"</th>").join("")+"</tr>"}
+      else h+="<tr>"+c.map(x=>"<td>"+x+"</td>").join("")+"</tr>";
+      return}
+    if(l.startsWith("> ")){close();h+="<pre>"+esc(l.slice(2))+"</pre>";return}
+    if(/^[-•]\s/.test(l)){if(md!="ul"){close();md="ul";h+="<ul>"}h+="<li>"+esc(l.replace(/^[-•]\s+/,""))+"</li>";return}
+    close();h+="<p>"+esc(l)+"</p>"});
+  close();return h;
+}
+
+function qin(q,i){
+  const v=get(i),L=v!==undefined,n=`<p><b>${i+1}. ${esc(q.q)}</b></p>`;
+  if(q.o)return n+q.o.map((o,j)=>`<button class="opt${L?(j==q.a?" good":j==v?" bad":""):""}"${L?" disabled":""} onclick="rep(${i},${j})">${esc(o)}</button>`).join("")+(L?`<div class="fb">${v==q.a?"✅ Bonne réponse !":"❌ Mauvaise réponse. La bonne réponse est en vert."}</div>`:"");
+  const val=L?esc(v).replace(/"/g,"&quot;"):"";
+  const f=q.f?`<input class="ans" id="in${i}" placeholder="Votre réponse" autocomplete="off" value="${val}"${L?" disabled":""}>`
+             :`<textarea class="ans" id="in${i}" rows="4" placeholder="Écrivez votre réponse ici…"${L?" disabled":""}>${L?esc(v):""}</textarea>`;
+  let r="";
+  if(L)r=q.f?`<div class="fb">${okf(q,v)?"✅ Correct !":"❌ Réponse attendue : <b>"+esc(q.r)+"</b>"}</div>`
+            :`<div class="fb">📝 Réponse enregistrée. Exemple de réponse : <i>${esc(q.r)}</i></div>`;
+  return n+f+(L?"":`<button class="btn2" onclick="valider(${i})">Valider ma réponse</button><div class="msg" id="e${i}"></div>`)+r;
+}
+function rep(i,j){if(get(i)!==undefined)return;put(i,j);$("q"+i).innerHTML=qin(M[cur].q[i],i);upd()}
+function valider(i){
+  if(get(i)!==undefined)return;
+  const q=M[cur].q[i],v=$("in"+i).value.trim(),min=q.f?1:(q.m||3);
+  if(v.length<min){$("e"+i).textContent=q.f?"Écrivez votre réponse.":"Écrivez votre réponse ("+min+" caractères minimum).";return}
+  put(i,v);$("q"+i).innerHTML=qin(q,i);upd();
+}
+function score(s){let n=0,t=0;s.q.forEach((q,i)=>{if(q.o){t++;if(get(i)==q.a)n++}else if(q.f){t++;if(okf(q,get(i)||""))n++}});return[n,t]}
+function upd(){
+  const s=M[cur];if(!isQ(s))return;
+  const n=s.q.filter((_,i)=>get(i)!==undefined).length,ok=n==s.q.length;
+  if($("nx"))$("nx").disabled=!ok;
+  $("need").textContent=ok?"":`Répondez à toutes les questions pour continuer (${n}/${s.q.length}).`;
+  if(ok){const[a,t]=score(s),w=s.q.some(q=>!q.o&&!q.f);
+    $("sc").innerHTML=`<b>Résultat : ${a} / ${t}</b> (questions corrigées automatiquement)`+(w?(s.k=="exam"?"<br>Les 2 réponses écrites seront corrigées par le formateur.":"<br>Comparez votre réponse écrite avec l'exemple."):"")}
+  else $("sc").innerHTML="";
+}
+function render(){
+  const s=M[cur],q=isQ(s);
+  $("menu").innerHTML=`<button>${esc(s.t)}</button>`;
+  $("lesson").innerHTML=`<h2>${esc(s.t)}</h2>
+  <div class="voice"><button onclick="speak()">🔊 Écouter</button><button onclick="pauseVoice()">⏯ Pause</button><button onclick="stopVoice()">⏹ Arrêter</button><select onchange="rate=+this.value"><option value="0.85">Lent</option><option value="1" selected>Normal</option><option value="1.15">Rapide</option></select><label style="display:inline;margin:0"><input type="checkbox" style="width:auto" onchange="auto=this.checked" ${auto?'checked':''}> Lecture continue</label></div>
+  ${q?`<p class="mut">${s.k=="exam"?"Les 15 questions sont obligatoires. ":"Toutes les questions sont obligatoires. "}Une réponse validée ne peut plus être modifiée.</p>`+s.q.map((x,i)=>(x.g?`<h3>${esc(x.g)}</h3>`:"")+`<div class="q" id="q${i}">${qin(x,i)}</div>`).join("")+'<div class="fb" id="sc"></div><div class="msg" id="need"></div>':fmt(s.c)}
+  <div class="act-row">${cur>0?'<button onclick="go(cur-1)">← Précédent</button>':''}${cur<M.length-1?'<button class="go" id="nx" onclick="go(cur+1)">Suivant →</button>':''}</div>`;
+  prog();
+  upd();
+}
+function ph(i){const s=M[i];if(i>=EX)return s.t=="Félicitations !"?11:10;const m=/^Module (\d+)/.exec(s.m);return m?+m[1]-1:-1}
+function prog(){
+  const P=M.map((_,i)=>ph(i)),p=P[cur];let v=0;
+  if(p==11)v=100;else if(p>=0){const L=P.map((x,i)=>x==p?i:-1).filter(i=>i>=0);v=(p+L.indexOf(cur)/L.length)/11*100}
+  $("prog").style.width=v+"%";$("pct").textContent=Math.round(v)+" %";
+  $("plabel").textContent=M[cur].m+" · étape "+(cur+1)+" sur "+M.length;
+}
+function go(i){
+  if(i>cur&&!done())return;
+  stopVoice();cur=i;if(i>max){max=i;try{localStorage.setItem(KEY,max)}catch(e){}}
+  render();scrollTo({top:0,behavior:"smooth"});
+}
+function speak(){
+  if(!("speechSynthesis" in window)){if(!document.querySelector(".nv"))document.querySelector(".voice").insertAdjacentHTML("afterend","<p class='nv'>La lecture vocale n'est pas disponible sur ce navigateur.</p>");return}
+  stopVoice();
+  const s=M[cur];
+  let t=s.t+". "+(s.q?s.q.map(x=>x.q).join(" "):s.c);
+  t=t.replace(/^> .*$/gm," ").replace(/[|*#]/g," ").replace(/^[-•]\s*/gm,"");
+  const parts=t.split(/(?<=[.!?\n])\s+/),ch=[];let b="";
+  parts.forEach(p=>{if((b+" "+p).length>200&&b){ch.push(b);b=p}else b=b?b+" "+p:p});
+  if(b)ch.push(b);
+  const my=++tok,v=speechSynthesis.getVoices().find(x=>x.lang&&x.lang.toLowerCase().startsWith("fr"));
+  ch.forEach((c,i)=>{
+    const u=new SpeechSynthesisUtterance(c);u.lang="fr-FR";u.rate=rate;if(v)u.voice=v;
+    if(i==ch.length-1)u.onend=()=>{if(my===tok&&auto&&cur<M.length-1){if(done()){go(cur+1);speak()}}};
+    speechSynthesis.speak(u);
+  });
+}
+function pauseVoice(){if(speechSynthesis.paused)speechSynthesis.resume();else speechSynthesis.pause()}
+function stopVoice(){tok++;if("speechSynthesis" in window)speechSynthesis.cancel()}
+
+
+debut(COURS);
+</script>
+</body>
+</html>
